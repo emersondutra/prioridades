@@ -1,0 +1,20 @@
+{
+  "name": "prioridades-sei-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.329",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}
+

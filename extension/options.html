@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configurar Prioridades SEI</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Prioridades SEI</h1>
+      <p>Conecte a extensão à API segura instalada pela sua equipe.</p>
+      <form id="login-form">
+        <label for="api-url">Endereço HTTPS da API</label>
+        <input id="api-url" name="apiUrl" type="url" placeholder="https://prioridades.sua-instituicao.gov.br" required />
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required />
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit">Entrar e carregar equipes</button>
+      </form>
+      <section id="team-section" hidden>
+        <label for="team">Equipe ativa</label>
+        <select id="team" name="team"></select>
+        <button id="save-team" type="button">Salvar equipe</button>
+        <hr />
+        <h2>Avisos de prazo</h2>
+        <label class="inline"><input id="alerts-enabled" type="checkbox" checked /> Ativar avisos</label>
+        <label for="lead-days">Avisar com quantos dias de antecedência?</label>
+        <input id="lead-days" type="number" min="0" max="90" value="1" />
+        <label for="frequency-hours">Repetir aviso a cada (horas)</label>
+        <input id="frequency-hours" type="number" min="1" max="168" value="24" />
+        <button id="save-alerts" type="button">Salvar preferências</button>
+      </section>
+      <section id="management-section" hidden>
+        <hr />
+        <h2>Cadastros da equipe</h2>
+        <p>As alterações são compartilhadas com os membros da equipe selecionada.</p>
+
+        <details open>
+          <summary>Concessionárias</summary>
+          <form id="concessionaire-form">
+            <input id="concessionaire-id" type="hidden" />
+            <label for="concessionaire-name">Nome</label>
+            <input id="concessionaire-name" required maxlength="255" />
+            <label for="concessionaire-acronym">Sigla</label>
+            <input id="concessionaire-acronym" required maxlength="30" />
+            <label for="concessionaire-cnpj">CNPJ</label>
+            <input id="concessionaire-cnpj" required maxlength="18" placeholder="00.000.000/0000-00" />
+            <label class="inline"><input id="concessionaire-active" type="checkbox" checked /> Ativa</label>
+            <button type="submit">Salvar concessionária</button>
+            <button id="concessionaire-cancel" type="button" class="secondary" hidden>Cancelar edição</button>
+          </form>
+          <ul id="concessionaire-list"></ul>
+        </details>
+
+        <details>
+          <summary>Diretorias relatoras e assessores</summary>
+          <form id="directorate-form">
+            <input id="directorate-id" type="hidden" />
+            <label for="directorate-acronym">Sigla</label>
+            <input id="directorate-acronym" required maxlength="30" />
+            <label for="directorate-name">Nome</label>
+            <input id="directorate-name" required maxlength="255" />
+            <label for="directorate-advisors">Assessores (um nome por linha)</label>
+            <textarea id="directorate-advisors" rows="4"></textarea>
+            <button type="submit">Salvar diretoria</button>
+            <button id="directorate-cancel" type="button" class="secondary" hidden>Cancelar edição</button>
+          </form>
+          <ul id="directorate-list"></ul>
+        </details>
+
+        <details>
+          <summary>Situações dos processos</summary>
+          <form id="status-form">
+            <input id="status-id" type="hidden" />
+            <label for="status-name">Nome da situação</label>
+            <input id="status-name" required maxlength="80" />
+            <label class="inline"><input id="status-closed" type="checkbox" /> Situação concluída/encerrada</label>
+            <button type="submit">Salvar situação</button>
+            <button id="status-cancel" type="button" class="secondary" hidden>Cancelar edição</button>
+          </form>
+          <ul id="status-list"></ul>
+        </details>
+
+        <details>
+          <summary>Reuniões de diretoria</summary>
+          <form id="meeting-form">
+            <input id="meeting-id" type="hidden" />
+            <label for="meeting-type">Tipo</label>
+            <select id="meeting-type" required>
+              <option value="publica">Pública</option>
+              <option value="administrativa">Administrativa</option>
+              <option value="eletronica">Eletrônica</option>
+            </select>
+            <label for="meeting-at">Data e hora</label>
+            <input id="meeting-at" type="datetime-local" required />
+            <label for="meeting-title">Título/pauta</label>
+            <input id="meeting-title" required maxlength="255" />
+            <label for="meeting-agenda">Descrição da pauta</label>
+            <textarea id="meeting-agenda" rows="3"></textarea>
+            <label for="meeting-status">Situação da reunião</label>
+            <select id="meeting-status">
+              <option value="agendada">Agendada</option>
+              <option value="realizada">Realizada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+            <label for="meeting-notes">Observações</label>
+            <textarea id="meeting-notes" rows="3"></textarea>
+            <label for="meeting-processes">Processos prioritários vinculados</label>
+            <select id="meeting-processes" multiple></select>
+            <button type="submit">Salvar reunião</button>
+            <button id="meeting-cancel" type="button" class="secondary" hidden>Cancelar edição</button>
+          </form>
+          <ul id="meeting-list"></ul>
+        </details>
+
+        <details id="team-members-section">
+          <summary>Adicionar pessoa à equipe</summary>
+          <form id="member-form">
+            <label for="member-name">Nome</label>
+            <input id="member-name" required maxlength="120" />
+            <label for="member-email">E-mail</label>
+            <input id="member-email" type="email" required />
+            <label for="member-password">Senha temporária (mínimo 12 caracteres)</label>
+            <input id="member-password" type="password" minlength="12" required />
+            <label for="member-role">Permissão</label>
+            <select id="member-role">
+              <option value="member">Membro</option>
+              <option value="admin">Administrador</option>
+            </select>
+            <button type="submit">Adicionar à equipe</button>
+          </form>
+        </details>
+
+        <details>
+          <summary>Histórico de alterações</summary>
+          <ul id="audit-list"></ul>
+        </details>
+      </section>
+      <section id="password-section" hidden>
+        <hr />
+        <h2>Alterar minha senha</h2>
+        <form id="password-form">
+          <label for="current-password">Senha atual</label>
+          <input id="current-password" type="password" autocomplete="current-password" required />
+          <label for="new-password">Nova senha (mínimo 12 caracteres)</label>
+          <input id="new-password" type="password" minlength="12" autocomplete="new-password" required />
+          <label for="new-password-confirmation">Confirme a nova senha</label>
+          <input id="new-password-confirmation" type="password" minlength="12" autocomplete="new-password" required />
+          <button type="submit">Alterar senha</button>
+        </form>
+      </section>
+      <button id="logout" type="button" class="secondary" hidden>Encerrar sessão</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
+

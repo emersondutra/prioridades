@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+backend/vendor/
+backend/storage/*.key
+backend/storage/logs/*.log
+extension/node_modules/
+extension/dist/
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+

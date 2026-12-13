@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Prioridades SEI",
+  "version": "0.1.0",
+  "description": "Organize processos prioritários do SEI com sua equipe.",
+  "permissions": ["activeTab", "scripting", "storage", "alarms", "notifications"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Abrir Prioridades no SEI"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
+

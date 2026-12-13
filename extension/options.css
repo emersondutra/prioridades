@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #f3f5f7;
+  color: #17212b;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 34rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.4rem 1.5rem #17212b16;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aeb8c2;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+button {
+  margin-top: 1rem;
+  border: 0;
+  background: #145da0;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  border: 1px solid #aeb8c2;
+  background: #e8eef4;
+  color: #17212b;
+}
+
+.secondary[hidden] {
+  display: none;
+}
+
+details {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid #d6dde4;
+  border-radius: 0.4rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aeb8c2;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li {
+  margin: 0.5rem 0;
+}
+
+.list-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.list-actions button {
+  width: auto;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inline input {
+  width: auto;
+}
+
+#message {
+  min-height: 1.5rem;
+}
+
