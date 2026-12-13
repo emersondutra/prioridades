@@ -97,13 +97,16 @@ class StatusController extends Controller
         return response()->json(['message' => 'Situação removida.']);
     }
 
+    private function teamId(Request $request): int
+    {
+        return (int) $request->attributes->get('team_id');
+    }
+
     private function requireAdmin(Request $request): void
     {
         $role = $request->user()->teams()->whereKey($this->teamId($request))->firstOrFail()->pivot->role;
         abort_unless(in_array($role, ['owner', 'admin'], true), 403, 'Somente administradores podem alterar as situações.');
     }
 
-    paid');
-    }
 }
 

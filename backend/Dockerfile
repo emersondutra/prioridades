@@ -1,8 +1,8 @@
 FROM php:8.3-fpm-alpine
 
-RUN apk add --no-cache git unzip \
-    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev sqlite-dev libxml2-dev oniguruma-dev \
-    && docker-php-ext-install pdo_pgsql pdo_sqlite mbstring dom xml simplexml xmlreader xmlwriter \
+RUN apk add --no-cache git unzip libpq \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
+    && docker-php-ext-install pdo_pgsql \
     && apk del .build-deps
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
